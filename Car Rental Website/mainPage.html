@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Car Selling Website</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/swiper/swiper-bundle.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/logomotive.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.1/gsap.min.js"></script>
+    <style>
+      
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+      }
+
+      
+      header {
+        background-color: #333;
+        color: #fff;
+        padding: 20px 0;
+        text-align: center;
+      }
+      header h1 {
+        font-size: 2.5em;
+      }
+
+      
+      .logo {
+        display: inline-block;
+        font-size: 3em;
+        color: #ff6600;
+      }
+
+      
+      .swiper-container {
+        width: 100%;
+        height: 400px;
+        margin-top: 20px;
+      }
+
+      .swiper-slide {
+        background-color: #000;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .swiper-slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      
+      .car-listing {
+        display: flex;
+        justify-content: space-around;
+        margin: 30px 0;
+      }
+
+      .car-item {
+        background-color: white;
+        width: 250px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        padding: 15px;
+        border-radius: 8px;
+        transition: transform 0.3s ease-in-out;
+      }
+
+      .car-item:hover {
+        transform: scale(1.05);
+      }
+
+      .car-item img {
+        width: 100%;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 8px;
+      }
+
+      .car-item h3 {
+        margin-top: 10px;
+        font-size: 1.2em;
+      }
+
+      .car-item p {
+        color: #666;
+        margin-bottom: 10px;
+      }
+
+      .car-item button {
+        background-color: #ff6600;
+        color: white;
+        border: none;
+        padding: 10px;
+        width: 100%;
+        cursor: pointer;
+        border-radius: 5px;
+        font-size: 1.1em;
+        transition: background-color 0.3s;
+      }
+
+      .car-item button:hover {
+        background-color: #e65c00;
+      }
+      #fit {
+        object-fit: cover;
+      }
+      
+      .chat-messages {
+        flex-grow: 1;
+        padding: 10px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .message {
+        margin: 10px 0;
+        padding: 10px;
+        border-radius: 5px;
+        max-width: 80%;
+      }
+      
+      .user {
+        background-color: #007bff;
+        color: white;
+        align-self:flex-end;
+        text-align: right;
+      
+      }
+
+      .bot {
+        background-color: #e0e0e0;
+        color: black;
+        align-self:flex-start;
+        text-align: left;
+      }
+
+      .chat-input {
+        display: flex;
+        padding: 10px;
+        border-top: 1px solid #ddd;
+      }
+
+      .chat-input input {
+        flex-grow: 1;
+        padding: 8px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        margin-right: 10px;
+      }
+      .chatbot-icon {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        width: 80px;
+        height: 80px;
+        background-color: #0066cc; 
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        animation: rotate 3s infinite linear, bounce 1s infinite; 
+        transition: transform 0.3s ease;
+        z-index: 1001;
+      }
+
+      .chatbot-icon:hover {
+        transform: scale(1.2); 
+        animation: none; 
+      }
+
+      .chatbot-icon img {
+        width: 50px;
+        height: 50px;
+      }
+
+      
+      @keyframes rotate {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+  
+      @keyframes bounce {
+        0%,
+        20%,
+        50%,
+        80%,
+        100% {
+          transform: translateY(0); 
+        }
+        40% {
+          transform: translateY(-10px); 
+        }
+        60% {
+          transform: translateY(-5px); 
+        }
+      }
+
+      .chat-container {
+        position: fixed;
+        bottom: 120px;
+        right: 20px;
+        width: 300px;
+        max-height: 400px;
+        background-color: white;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        display: none;
+        flex-direction: column;
+        overflow: hidden;
+        z-index: 1000;
+      }
+
+      .chat-header {
+        background-color: #0066cc;
+        color: white;
+        padding: 10px;
+        text-align: center;
+        font-weight: bold;
+      }
+
+      .chat-messages {
+        flex: 1;
+        padding: 10px;
+        overflow-y: auto;
+      }
+
+      .chat-input {
+        display: flex;
+        padding: 10px;
+        background-color: #f1f1f1;
+      }
+
+      .chat-input input {
+        flex: 1;
+        border: none;
+        padding: 10px;
+        border-radius: 5px;
+        outline: none;
+      }
+
+      .chat-input button {
+        margin-left: 10px;
+        padding: 10px 15px;
+        background-color: #0066cc;
+        border: none;
+        color: white;
+        border-radius: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo" id="logo">Car Sales</div>
+      <h1>Find Your Dream Car</h1>
+    </header>
+
+   
+    <div class="swiper-container">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide"><img src="head.jpg " alt="Car 1" /></div>
+        <div class="swiper-slide"><img src="lambo.jpg" alt="Car 2" /></div>
+        <div class="swiper-slide"><img src="mc.jpg" alt="Car 3" /></div>
+        <div class="swiper-slide">
+          <img id="fit" src="BlackGhost1.jpg" alt="Car 4" />
+        </div>
+      </div>
+    </div>
+    
+   
+    <div class="chatbot-icon" onclick="toggleChatbot()" id="chatbotIcon">
+    
+      <img
+        src="https://uxwing.com/wp-content/themes/uxwing/download/communication-chat-call/chatbot-icon.png"
+        alt="Chatbot Icon"
+      />
+    </div>
+
+    <div class="chat-container" id="chatContainer">
+      <div class="chat-header">Chatbot</div>
+      <div class="chat-messages" id="chatMessages"></div>
+      <div class="chat-input">
+        <input
+          type="text"
+          id="userInput"
+          placeholder="Type your message..."
+          autocomplete="off"
+        />
+        <button onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+
+    <script src="chatbot.js"></script>
+
+       <section class="car-listing">
+      <div class="car-item" id="car1">
+        <img src="etsla.jpg" alt="Car 1" />
+        <h3>2024 Tesla Model S</h3>
+        <p>$177561.60</p>
+        <a href="tesla.html"> <button>View Details</button></a>
+      </div>
+      <div class="car-item" id="car2">
+        <img src="x5.jpg" alt="Car 2" />
+        <h3>2023 BMW X5</h3>
+        <p>$113639.42</p>
+        <a href="bmw.html"> <button>View Details</button></a>
+      </div>
+      <div class="car-item" id="car3">
+        <img src="q7.jpg" alt="Car 3" />
+        <h3>2023 Audi Q7</h3>
+        <p>$105353.22</p>
+        <a href="audi.html"> <button>View Details</button></a>
+      </div>
+    </section>
+    <section class="car-listing">
+      <div class="car-item" id="car3">
+        <img src="urus.jpg" alt="Car 3" />
+        <h3>Lamborghini Urus</h3>
+        <p>$497172.48</p>
+        <a href="urus.html"> <button>View Details</button></a>
+      </div>
+      <div class="car-item" id="car3">
+        <img src="gwagon2.jpg" alt="Car 3" />
+        <h3>Mercedes G-Wagon</h3>
+        <p>$301854.72</p>
+        <a href="G-wagon.html"> <button>View Details</button></a>
+      </div>
+      <div class="car-item" id="car3">
+        <img src="taycan.jpg" alt="Car 3" />
+        <h3>Porsche Taycan</h3>
+        <p>$224911.36</p>
+        <a href="porsche.html"> <button>View Details</button></a>
+      </div>
+    </section>
+
+    <footer
+      style="
+        background-color: #333;
+        color: white;
+        padding: 20px;
+        text-align: center;
+        margin-top: 120px;
+      "
+    >
+      <p>&copy; 2024 Car Sales | All Rights Reserved</p>
+    </footer>
+
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    <script>
+    
+      const swiper = new Swiper(".swiper-container", {
+        loop: true,
+        autoplay: {
+          delay: 2500,
+          disableOnInteraction: false,
+        },
+        pagination: {
+          el: ".swiper-pagination",
+          clickable: true,
+        },
+      });
+
+     
+      gsap.from(".logo", { duration: 1, x: -100, opacity: 0, delay: 0.5 });
+      gsap.from("h1", { duration: 1, y: -100, opacity: 0, delay: 1 });
+      gsap.from(".car-item", {
+        duration: 1,
+        opacity: 0,
+        y: 100,
+        stagger: 0.3,
+        delay: 1.5,
+      });
+
+    
+      new Logomotive("#logo", {
+        revealDuration: 1,
+        revealDistance: 100,
+      });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+      const chatbotIcon = document.getElementById("chatbotIcon");
+      const chatContainer = document.getElementById("chatContainer");
+      const chatMessages = document.getElementById("chatMessages");
+      const userMessageInput = document.getElementById("userInput");
+      const sendButton = document.getElementById("sendButton");
+
+      chatbotIcon.addEventListener("click", () => {
+        chatContainer.style.display =
+          chatContainer.style.display === "flex" ? "none" : "flex";
+      });
+
+   
+      function appendMessage(sender, message) {
+        const messageElement = document.createElement("div");
+        messageElement.textContent = message;
+        messageElement.style.margin = "10px 0";
+        messageElement.style.textAlign = sender === "user" ? "right" : "left";
+        chatMessages.appendChild(messageElement);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+    </script>
+  </body>
+</html>
